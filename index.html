@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; padding: 15px; background: #f0f2f5; }
+        .box { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .row { margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+        input[type="text"], input[type="number"] { width: 80px; padding: 5px; }
+        .status { margin-top: 15px; padding: 10px; background: #333; color: #0f0; border-radius: 4px; font-family: monospace; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .stop-info { font-size: 12px; color: red; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>Cài đặt Macro</h3>
+        
+        <div class="row">
+            <span>Tốc độ (ms):</span>
+            <input type="number" id="speed" value="1000">
+        </div>
+
+        <div class="row">
+            <span>Số lần lặp:</span>
+            <input type="number" id="loopCount" value="1">
+        </div>
+
+        <div class="row">
+            <span>Lặp vô hạn:</span>
+            <input type="checkbox" id="isInfinite">
+        </div>
+
+        <hr>
+        <h4>Phím nóng (F1-F6, ESC, S, P)</h4>
+        <div class="row">
+            <span>Bắt đầu ghi:</span>
+            <input type="text" id="keyStart" value="F1">
+        </div>
+        <div class="row">
+            <span>Ghi điểm:</span>
+            <input type="text" id="keyRecord" value="F2">
+        </div>
+        <div class="row">
+            <span>Chạy Macro:</span>
+            <input type="text" id="keyPlay" value="F4">
+        </div>
+
+        <button onclick="apply()">ÁP DỤNG CÀI ĐẶT</button>
+        <div class="stop-info">* Nhấn <b>ESC</b> để dừng mọi thao tác lập tức.</div>
+
+        <div class="status" id="status">Sẵn sàng</div>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        function apply() {
+            const data = {
+                speed: document.getElementById('speed').value,
+                loopCount: document.getElementById('loopCount').value,
+                isInfinite: document.getElementById('isInfinite').checked,
+                keyStart: document.getElementById('keyStart').value,
+                keyRecord: document.getElementById('keyRecord').value,
+                keyPlay: document.getElementById('keyPlay').value
+            };
+            ipcRenderer.send('update-settings', data);
+        }
+
+        ipcRenderer.on('status-update', (event, msg) => {
+            document.getElementById('status').innerText = msg;
+        });
+    </script>
+</body>
+</html>

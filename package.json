@@ -1,0 +1,21 @@
+{
+  "name": "autoclick",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.29.1",
+  "dependencies": {
+    "electron": "^41.0.3",
+    "robotjs": "^0.7.0",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "node-gyp": "^12.2.0"
+  }
+}

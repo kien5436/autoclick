@@ -1,0 +1,8 @@
+ignoredBuiltDependencies:
+  - electron
+  - uiohook-napi
+
+onlyBuiltDependencies:
+  - electron
+  - robotjs
+  - uiohook-napi
