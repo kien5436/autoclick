@@ -1,6 +1,6 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const robot = require('robotjs');
-const { uIOhook } = require('uiohook-napi');
+const { uIOhook, UiohookKey } = require('uiohook-napi');
 
 let win;
 let points = [];
@@ -21,9 +21,6 @@ let config = {
   }
 };
 
-// Map tên phím sang mã uiohook (đơn giản hóa)
-const keyMap = { "F1": 59, "F2": 60, "F3": 61, "F4": 62, "F5": 63, "F6": 64, "ESC": 1, "S": 31, "P": 25 };
-
 function createWindow() {
   win = new BrowserWindow({
     width: 450,
@@ -37,6 +34,9 @@ app.whenReady().then(() => {
   createWindow();
 
   uIOhook.on('keydown', (e) => {
+
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
     if (e.keycode === config.keys.start) startRecording();
     else if (e.keycode === config.keys.record) recordPoint();
     else if (e.keycode === config.keys.play) startPlayback();
@@ -114,8 +114,8 @@ ipcMain.on('update-settings', (event, data) => {
   config.speed = parseInt(data.speed);
   config.loopCount = parseInt(data.loopCount);
   config.isInfinite = data.isInfinite;
-  config.keys.start = keyMap[data.keyStart.toUpperCase()] || 59;
-  config.keys.record = keyMap[data.keyRecord.toUpperCase()] || 60;
-  config.keys.play = keyMap[data.keyPlay.toUpperCase()] || 62;
+  config.keys.start = UiohookKey.F1;
+  config.keys.record = UiohookKey.F2;
+  config.keys.play = UiohookKey.F4;
   updateStatus("Đã cập nhật cài đặt!");
 });
